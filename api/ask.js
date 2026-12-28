@@ -1,6 +1,3 @@
-const fs = require('fs');
-const path = require('path');
-
 const GROQ_MODEL = 'openai/gpt-oss-120b';
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
 const MAX_QUESTION_CHARS = 500;
@@ -130,7 +127,12 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const profile = fs.readFileSync(path.join(__dirname, '..', 'profile', 'answers.md'), 'utf8');
+  // The facts come from the PROFILE_TEXT environment variable, not from a file in the repo.
+  const profile = (process.env.PROFILE_TEXT || '').trim();
+  if (!profile) {
+    res.status(503).json({ error: 'The bot is not set up yet. Please try again later.' });
+    return;
+  }
   const system = buildSystemPrompt(profile);
 
   const { answer, failure } = await generate(groqKey, geminiKey, system, question);

@@ -20,7 +20,7 @@ Browser (index.html)
   │  question (typed or spoken via Web Speech API)
   ▼
 POST /api/ask  (Vercel serverless function, api/ask.js)
-  │  system prompt = rules + profile/answers.md
+  │  system prompt = rules + PROFILE_TEXT
   ├─▶ Groq   (openai/gpt-oss-120b)      primary
   └─▶ Gemini (GEMINI_MODEL)             fallback if Groq fails
   ▼
@@ -35,9 +35,9 @@ The API keys live only on the server. The browser never sees them.
 | --- | --- |
 | `index.html` | Single-page UI: voice and text input, answer card, playback controls, History tab |
 | `api/ask.js` | The only server path to the LLMs: builds the prompt, calls Groq then Gemini, enforces the sentence limit |
-| `profile/answers.md` | The only source of facts about Anish. Edit this to change what the bot says |
+| `PROFILE_TEXT` (Vercel env var) | The only source of facts about Anish. Set it in Vercel and redeploy to change what the bot says |
 | `dev-server.js` | Local server on port 3100 that serves `index.html` and routes `/api/ask` to the same handler used in production |
-| `vercel.json` | Bundles `profile/**` with the API function so the profile is available at runtime |
+| `vercel.json` | Vercel project settings (no bundled files) |
 | `tests/questions.txt` | 20 interview questions used for manual and live checks |
 
 ## Run locally
@@ -69,15 +69,15 @@ The project is deployed on Vercel from the `main` branch.
 
 1. Import the repository in Vercel.
 2. Add `GROQ_API_KEY` and `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`) under Project Settings, then Environment Variables.
-3. Deploy. Vercel picks up `api/ask.js` as a serverless function and includes `profile/**` through `vercel.json`.
+3. Deploy. Vercel picks up `api/ask.js` as a serverless function. Add `PROFILE_TEXT` in the project's environment variables.
 
 ## Changing what the bot says
 
-All facts come from `profile/answers.md`. Edit that file, commit, and redeploy. The rules in `buildSystemPrompt()` in `api/ask.js` control tone and what the bot may claim: no invented facts, no contact details, and an honest "I don't have that detail" when the profile is silent.
+All facts come from the `PROFILE_TEXT` environment variable. Edit it in Vercel and redeploy. The rules in `buildSystemPrompt()` in `api/ask.js` control tone and what the bot may claim: no invented facts, no contact details, and an honest "I don't have that detail" when the profile is silent.
 
 ## Testing
 
-- **Manual:** run `tests/questions.txt` through the UI and check each answer against `profile/answers.md`.
+- **Manual:** run `tests/questions.txt` through the UI and check each answer against the `PROFILE_TEXT` value.
 - **Live:** post each question to `/api/ask` on the deployed URL and check for status 200, a length of 3 to 6 sentences, and no invented facts. A 429 means a provider rate limit; retry after a short wait.
 
 ## Known limits
