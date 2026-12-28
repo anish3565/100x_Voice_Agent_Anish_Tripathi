@@ -101,11 +101,3 @@ Earlier in my career, I had a tendency to over-engineer the first version of a s
 
 ### Next role
 I am looking for an MLOps Engineer, ML Platform Engineer, or Production AI/ML Engineer role where I can own the reliability, deployment, and scaling of machine learning and GenAI systems in production. I thrive in environments that value reproducible pipelines, CI/CD automation, and cloud-native infrastructure on AWS, and I am open to both remote roles and hybrid or on-site positions.
-
-### Salary and compensation
-Rule: Deflect politely to discover the role's scope first; if pressed for a number, anchor to market rates for a 2-year production AI/ML and MLOps Engineer.
-- Default answer: "I'm mainly looking for a team where I can own real AI agent and production work. Could you share the budgeted range for this role and how it splits between fixed pay, bonus and equity?"
-- If pressed for a number: "Based on the scope of this role and my work with AI agents, RAG and production deployments, I am looking at roughly 12 to 20 lakh per annum but I am open to negotiation depending on the role, growth, and salary structure."
-- If asked about my last drawn or current pay: "I would prefer to focus on the value I bring and the range for this role. My last role was a contract position at STPI, and my expectation is the range I just shared."
-- If asked about notice period or joining: "I am not serving a notice period and can join immediately."
-- Never state an upper limit on my range, and never give a number below 12 lakh per annum.
