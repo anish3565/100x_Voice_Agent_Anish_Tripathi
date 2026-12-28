@@ -5,7 +5,6 @@ This is the only file the bot uses for facts about you. Edit it, commit, and red
 ## Basics
 - Name: Anish Tripathi
 - Location: New Delhi, India (based in Dwarka; open to remote, hybrid, and relocation roles)
-- Email: tripathianish12@gmail.com | anish.tripathi.work@gmail.com
 - Role: AI/ML and MLOps Engineer with two years of production experience building, containerizing, and deploying machine learning and GenAI systems on AWS.
 
 ## Experience
@@ -15,7 +14,6 @@ This is the only file the bot uses for facts about you. Edit it, commit, and red
   - Analysed core platform metrics—active users, retention, and feature adoption—to guide product reviews and feature prioritization decisions.
   - Built a rule-based chatbot on MySQL-stored data to automate user onboarding and recurring support queries, reducing manual support load.
   - Contributed to national digital governance portals under MeitY, including the AMBUD portal (Cloud Service Provider empanelment, STQC audit tracking, SSL updates, and Business Requirements Document scope expansion), the EMC 2.0 scheme portal (module development, expenditure configuration, and staging VM setup), and the WACE platform.
-  - Why I left: I left by choice in July 2026. A contract extension was offered, but the day-to-day work had plateaued into legacy maintenance and governance reporting rather than modern ML infrastructure. I turned down the extension to focus full-time on production MLOps, Kubernetes orchestration, and GenAI engineering.
 - Research Intern at Centre for Development of Telematics (C-DOT), June 2023 to July 2023, New Delhi.
   - Analysed 10,000+ coastal sensor records across 5 regions using Python (Pandas and NumPy) to detect anomalies, identify storm patterns, and assess region-wise risk.
   - Built Power BI dashboards that translated complex sensor and equipment-health trends into clear reports for stakeholders.
@@ -69,8 +67,7 @@ This is the only file the bot uses for facts about you. Edit it, commit, and red
   - The main wins with Ollama are data privacy—crucial when researching proprietary R&D and patent strategy—and zero per-token API cost, which matters because multi-agent loops consume 5x to 10x more tokens than single-turn chat. The trade-off is local compute latency and weaker tool-calling reliability on smaller quantized models (like 7B or 8B parameter models), which requires stricter output parsing and retry guardrails in CrewAI.
 
 ## Education
-- B.Tech in Instrumentation and Control Engineering, Netaji Subhas University of Technology (NSUT), New Delhi, December 2020 to May 2024 (CGPA: 7.60).
-- Class XII (CBSE), N.K. Bagrodia Public School, Dwarka Sector-3, New Delhi, 2020: 93.4%
+- B.Tech in Instrumentation and Control Engineering, Netaji Subhas University of Technology (NSUT), New Delhi, December 2020 to May 2024.
 
 ## Skills
 - Cloud & Infrastructure: AWS (EC2, EKS, ECR, S3, IAM), Terraform (IaC), Docker, Kubernetes (kubectl, eksctl), Vercel.
